@@ -1,0 +1,5 @@
+padding_ratio,num_regions,avg_caption_words,CLIPScore_vs_tight_box,CLIPScore_vs_padded_crop
+0.0,280,12.31,0.6722,0.6722
+0.1,280,12.25,0.6668,0.6818
+0.15,280,12.15,0.6595,0.6816
+0.25,280,11.86,0.6578,0.6896

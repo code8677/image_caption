@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimodal Scene Understanding Studio</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <rect x="6" y="7" width="7" height="7" rx="1" />
+          <path d="M15 8h3M15 12h3M6 17h12" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Scene Understanding Studio</div>
+        <div class="brand-sub">ViT Global Captioning &middot; Faster R-CNN Dense Region Captioning</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="analyze" role="tab">Analyze</button>
+      <button class="tab" data-tab="compare" role="tab">Compare Models</button>
+      <button class="tab" data-tab="explorer" role="tab">Flickr8k Explorer</button>
+      <button class="tab" data-tab="benchmarks" role="tab">Benchmarks</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="gpu-badge" class="status-pill">Connecting&hellip;</span>
+      <button id="theme-toggle" class="icon-btn" title="Toggle light/dark theme" aria-label="Toggle theme">&#9790;</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ANALYZE TAB ==================== -->
+    <section id="tab-analyze" class="tab-panel active">
+      <div class="workspace-grid">
+        <!-- Left Sidebar Controls -->
+        <aside class="panel controls-panel">
+          <h2 class="panel-title">Input Image</h2>
+          <div class="input-mode-tabs">
+            <button class="mini-tab active" data-input-mode="upload">Upload</button>
+            <button class="mini-tab" data-input-mode="url">Web URL</button>
+            <button class="mini-tab" data-input-mode="sample">Flickr8k #</button>
+          </div>
+
+          <div id="input-upload" class="input-pane active">
+            <label id="drop-zone" class="drop-zone" for="file-input">
+              <input id="file-input" type="file" accept="image/*" hidden />
+              <div class="drop-icon">&#128247;</div>
+              <div class="drop-main">Drop an image here</div>
+              <div class="drop-sub">or click to browse (JPG, PNG, WebP)</div>
+              <div id="selected-file-name" class="selected-file hidden"></div>
+            </label>
+          </div>
+
+          <div id="input-url" class="input-pane">
+            <label class="field-label" for="url-input">Image HTTP(S) or data:image URL</label>
+            <input id="url-input" type="text" class="text-input" placeholder="https://example.com/photo.jpg" />
+            <div class="hint-text">Supports direct image URLs (.jpg/.png/.webp/.avif), Google Images links, base64 data URIs, and pages with <code>og:image</code>.</div>
+          </div>
+
+          <div id="input-sample" class="input-pane">
+            <label class="field-label" for="sample-idx-input">Held-out Test Index (0&ndash;999)</label>
+            <div class="row-gap">
+              <input id="sample-idx-input" type="number" class="text-input" min="0" max="999" value="78" />
+              <button id="random-sample-btn" class="btn btn-ghost" type="button">Random</button>
+            </div>
+            <div class="quick-chips">
+              <button class="chip" data-sample="0">Dogs in Snow</button>
+              <button class="chip" data-sample="12">Dog on Bed</button>
+              <button class="chip" data-sample="45">Boy &amp; Crib</button>
+              <button class="chip" data-sample="78">Kids on Beach</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h2 class="panel-title">Model &amp; Decoding</h2>
+
+          <label class="field-label" for="model-select">Captioning Backbone</label>
+          <select id="model-select" class="select-input"></select>
+
+          <div class="control-row">
+            <span class="field-label">Precision Mode</span>
+            <div class="segmented" id="precision-group">
+              <button class="seg-btn active" data-value="fp16">FP16</button>
+              <button class="seg-btn" data-value="fp32">FP32</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Beam Width (B)</span><strong id="val-beams">3</strong></div>
+            <input id="ctrl-beams" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Repetition Penalty (&alpha;)</span><strong id="val-rep">1.20</strong></div>
+            <input id="ctrl-rep" type="range" min="1.0" max="1.8" step="0.05" value="1.20" />
+          </div>
+
+          <div class="divider"></div>
+          <h2 class="panel-title">Region Detector (Faster R-CNN)</h2>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Confidence Threshold (&tau;)</span><strong id="val-thresh">0.55</strong></div>
+            <input id="ctrl-thresh" type="range" min="0.20" max="0.90" step="0.05" value="0.55" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Max Regions (K)</span><strong id="val-maxk">6</strong></div>
+            <input id="ctrl-maxk" type="range" min="0" max="10" step="1" value="6" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Spatial Padding (&delta;)</span><strong id="val-pad">0.15</strong></div>
+            <input id="ctrl-pad" type="range" min="0.00" max="0.30" step="0.05" value="0.15" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Cross-Class NMS IoU</span><strong id="val-nms">0.65</strong></div>
+            <input id="ctrl-nms" type="range" min="0.30" max="0.95" step="0.05" value="0.65" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>Min Object Area (%)</span><strong id="val-area">0.3%</strong></div>
+            <input id="ctrl-area" type="range" min="0.1" max="3.0" step="0.1" value="0.3" />
+          </div>
+
+          <label class="toggle-row" title="Uses CLIP ViT-B/32 to catch and fix closed-set COCO label errors (e.g., kite -> stroller, horse -> dog).">
+            <span>Smart CLIP Relabeling</span>
+            <input id="ctrl-relabel" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>Batched Region Decoding</span>
+            <input id="ctrl-batched" type="checkbox" checked />
+          </label>
+
+          <label class="toggle-row">
+            <span>Compute CLIPScore Grounding</span>
+            <input id="ctrl-clip" type="checkbox" checked />
+          </label>
+
+          <button id="analyze-btn" class="btn btn-primary btn-full" type="button">
+            Analyze Scene
+          </button>
+          <div id="analyze-error" class="error-box hidden"></div>
+        </aside>
+
+        <!-- Right Interactive Stage -->
+        <div class="stage-col">
+          <div id="stage-error" class="error-box hidden" style="margin:0 0 14px"></div>
+          <!-- Placeholder -->
+          <div id="empty-stage" class="panel empty-state">
+            <div class="empty-icon">&#128269;</div>
+            <h3>Ready to Understand Any Visual Scene</h3>
+            <p>Upload a photo, paste an image URL, or pick a held-out Flickr8k test image on the left, then click <strong>Analyze Scene</strong>.</p>
+            <div class="row-gap center">
+              <button class="btn btn-primary" id="quick-demo-btn" type="button">Try Flickr8k Sample #78</button>
+              <button class="btn btn-ghost" id="quick-dogs-btn" type="button">Try Sample #0 (Dogs in Snow)</button>
+            </div>
+          </div>
+
+          <!-- Active Results -->
+          <div id="results-stage" class="hidden">
+            <div class="panel viewer-panel">
+              <div class="viewer-header">
+                <div>
+                  <div class="viewer-title" id="res-source">Scene Analysis</div>
+                  <div class="viewer-meta" id="res-meta"></div>
+                </div>
+                <div class="row-gap">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="toggle-boxes" checked /> Boxes
+                  </label>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="toggle-padded" /> Padding &delta;
+                  </label>
+                  <button id="dl-png-btn" class="btn btn-ghost btn-sm" type="button">Download PNG</button>
+                  <button id="dl-json-btn" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+                </div>
+              </div>
+
+              <!-- Side-by-Side Above-the-Fold View: Annotated Image (left) + Global & Region Captions (right) -->
+              <div class="result-split">
+                <div class="result-split-left">
+                  <div class="interactive-canvas-wrap">
+                    <div class="interactive-canvas" id="canvas-container">
+                      <img id="res-image" alt="Analyzed scene" />
+                      <svg id="bbox-svg" class="bbox-svg"></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="result-split-right">
+                  <!-- Global Caption Card (always visible above the fold!) -->
+                  <div class="global-card">
+                    <div class="global-card-head">
+                      <span class="label-caps">Global Scene Caption</span>
+                      <span id="res-global-clip" class="clip-pill hidden"></span>
+                    </div>
+                    <div id="res-global-caption" class="global-caption-text"></div>
+                    <div id="res-human-refs" class="human-refs hidden">
+                      <div class="label-caps small">Human Reference Captions (Flickr8k Ground Truth)</div>
+                      <ul id="res-human-refs-list"></ul>
+                    </div>
+                  </div>
+
+                  <!-- Dense Region Captions directly beside the image -->
+                  <div class="inline-regions-wrap">
+                    <div class="panel-head-row">
+                      <h3 class="panel-title">Dense Region Captions <span class="count-pill" id="region-count-pill">0</span></h3>
+                      <span class="hint-text">Hover a card to highlight its box</span>
+                    </div>
+                    <div id="regions-list" class="regions-stack"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Metrics & Stage Latency Breakdown -->
+              <div class="stats-strip">
+                <div class="stat-card">
+                  <span class="stat-label">Regions Detected</span>
+                  <strong id="stat-regions">0</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Total Latency</span>
+                  <strong id="stat-latency">0 ms</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Peak VRAM</span>
+                  <strong id="stat-vram">0 MiB</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Global CLIPScore</span>
+                  <strong id="stat-clip">&mdash;</strong>
+                </div>
+              </div>
+
+              <div class="latency-bar-wrap">
+                <div class="latency-bar" id="latency-bar">
+                  <div class="lat-seg lat-global" id="lat-global"></div>
+                  <div class="lat-seg lat-detect" id="lat-detect"></div>
+                  <div class="lat-seg lat-region" id="lat-region"></div>
+                </div>
+                <div class="latency-legend" id="latency-legend"></div>
+              </div>
+            </div>
+
+            <!-- Raw JSON Inspector -->
+            <details class="panel json-panel">
+              <summary class="panel-title clickable">Structured JSON Output</summary>
+              <pre id="raw-json" class="json-pre"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPARE MODELS TAB ==================== -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="panel">
+        <div class="compare-header">
+          <div>
+            <h2 class="panel-title">Side-by-Side Model Comparison</h2>
+            <p class="hint-text">Compare Zero-Shot ViT-GPT2, Fine-Tuned ViT-GPT2, and BLIP-Large (384&times;384) on the same image using identical detector proposals.</p>
+          </div>
+          <div class="row-gap wrap">
+            <input id="cmp-sample-idx" type="number" class="text-input narrow" min="0" max="999" value="0" title="Flickr8k test index" />
+            <input id="cmp-url-input" type="text" class="text-input" style="width:240px;margin-bottom:0" placeholder="Or paste image URL…" />
+            <label class="btn btn-ghost btn-sm" for="cmp-file-input">
+              Upload Image
+              <input id="cmp-file-input" type="file" accept="image/*" hidden />
+            </label>
+            <button id="cmp-run-btn" class="btn btn-primary" type="button">Run Comparison</button>
+          </div>
+        </div>
+        <div id="cmp-selected-info" class="hint-text mt-8">Using Flickr8k Test Sample #0 (change index or upload your own image).</div>
+        <div id="cmp-error" class="error-box hidden mt-8"></div>
+      </div>
+
+      <div id="cmp-results" class="hidden">
+        <div class="panel compare-image-row">
+          <img id="cmp-orig-img" class="compare-preview-img" alt="Comparison input" />
+          <div class="compare-refs-col">
+            <div class="label-caps">Shared Input &amp; Detections</div>
+            <div id="cmp-det-thumbs" class="det-thumb-strip"></div>
+            <div id="cmp-refs-wrap" class="human-refs hidden">
+              <div class="label-caps small">Human Reference Captions (Flickr8k)</div>
+              <ul id="cmp-refs-list"></ul>
+            </div>
+          </div>
+        </div>
+        <div id="cmp-cards" class="compare-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FLICKR8K EXPLORER TAB ==================== -->
+    <section id="tab-explorer" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head-row">
+          <div>
+            <h2 class="panel-title">Flickr8k Held-Out Test Explorer (1,000 Images)</h2>
+            <p class="hint-text">Click any image to load it directly into Analyze or Compare with all 5 human references.</p>
+          </div>
+          <div class="row-gap">
+            <button id="exp-prev" class="btn btn-ghost btn-sm" type="button">&larr; Prev</button>
+            <span id="exp-page-info" class="hint-text">Loading&hellip;</span>
+            <button id="exp-next" class="btn btn-ghost btn-sm" type="button">Next &rarr;</button>
+          </div>
+        </div>
+        <div id="explorer-grid" class="explorer-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARKS TAB ==================== -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div id="bench-content">
+        <div class="panel">Loading verified benchmark results&hellip;</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <div id="loading-text" class="loading-title">Analyzing scene&hellip;</div>
+      <div class="loading-sub">First run for a model loads weights onto GPU (cached afterwards).</div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightbox-img" alt="Expanded figure" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "train_count": 6000,
+  "val_count": 1000,
+  "test_count": 1000,
+  "train_val_overlap": 0,
+  "train_test_overlap": 0,
+  "val_test_overlap": 0,
+  "dataset_name": "jxie/flickr8k",
+  "sample_captions_test0": [
+    "The dogs are in the snow in front of a fence .",
+    "The dogs play on the snow .",
+    "Two brown dogs playfully fight in the snow .",
+    "Two brown dogs wrestle in the snow .",
+    "Two dogs playing in the snow ."
+  ]
+}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Testing & Notebooks
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+
+# Datasets & Model Weights (download/train locally)
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.onnx
+*.onnx.data
+
+# Temporary / Generated Prediction Outputs
+results/predictions/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

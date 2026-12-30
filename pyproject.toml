@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-scene-understanding"
+version = "1.0.0"
+description = "Vision-Transformer Global Captioning and Detection-Guided Dense Region Captioning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "transformers>=4.40",
+    "accelerate>=0.30",
+    "datasets>=2.18",
+    "huggingface_hub>=0.23",
+    "pillow>=10.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "nltk>=3.8",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "tqdm>=4.65",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "safetensors>=0.4",
+    "peft>=0.11",
+    "bitsandbytes>=0.43",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "jupyter>=1.0", "streamlit>=1.30"]
+
+[project.scripts]
+scene-understand = "scene_understanding.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

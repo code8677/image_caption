@@ -1,0 +1,45 @@
+seed: 42
+device: auto
+
+captioner:
+  model_name: nlpconnect/vit-gpt2-image-captioning
+  precision: fp16
+  max_new_tokens: 32
+  num_beams: 3
+  repetition_penalty: 1.2
+  length_penalty: 1.0
+  early_stopping: true
+  batched_regions: true
+  region_batch_size: 8
+
+detector:
+  model_name: fasterrcnn_resnet50_fpn_v2
+  score_threshold: 0.55
+  max_regions: 6
+  cross_class_nms_iou: 0.65
+  min_box_area_ratio: 0.003
+  padding_ratio: 0.15
+  precision: fp16
+  clip_relabel: true
+
+evaluation:
+  dataset_name: jxie/flickr8k
+  data_dir: data/flickr8k
+  clip_model_name: openai/clip-vit-base-patch32
+  clip_weight: 2.5
+  eval_batch_size: 16
+  clip_batch_size: 64
+  max_eval_samples: 1000
+
+training:
+  output_dir: checkpoints/vit-gpt2-flickr8k
+  epochs: 3
+  batch_size: 16
+  grad_accum_steps: 2
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_label_length: 36
+  use_amp: true
+  num_workers: 0
+  captions_per_image: 5

@@ -1,0 +1,111 @@
+{
+  "method": "lora",
+  "base_model": "nlpconnect/vit-gpt2-image-captioning",
+  "output_dir": "checkpoints\\vit-gpt2-flickr8k-lora",
+  "adapter_dir": "checkpoints\\vit-gpt2-flickr8k-lora\\adapter",
+  "adapter_size_mb": 13.54,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "query",
+    "key",
+    "value",
+    "c_attn",
+    "q_attn",
+    "c_proj"
+  ],
+  "optimizer": "AdamW",
+  "quantization": "None (FP16 frozen base)",
+  "quantized_linear": 0,
+  "quantized_conv1d": 0,
+  "total_params": 242734848,
+  "trainable_params": 3538944,
+  "trainable_pct": 1.4579,
+  "original_base_params": 239195904,
+  "trainable_pct_of_base": 1.4795,
+  "epochs": 3,
+  "batch_size": 24,
+  "grad_accum_steps": 2,
+  "learning_rate": 0.0002,
+  "captions_per_image": 3,
+  "train_pairs": 18000,
+  "best_epoch": 3,
+  "best_val_cider": 0.6422,
+  "peak_train_vram_mb": 3615.3,
+  "total_elapsed_sec": 480.6,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_loss": 4.587,
+      "val_metrics": {
+        "BLEU-1": 0.6174,
+        "BLEU-2": 0.4133,
+        "BLEU-3": 0.263,
+        "BLEU-4": 0.1633,
+        "CIDEr": 0.4431,
+        "ROUGE-L": 0.4263,
+        "Avg_Len": 9.66,
+        "Vocab_Size": 273.0,
+        "Distinct-1": 0.113,
+        "Distinct-2": 0.3025
+      },
+      "elapsed_sec": 0.0
+    },
+    {
+      "epoch": 1,
+      "train_loss": 2.6663,
+      "val_loss": 2.2339,
+      "val_metrics": {
+        "BLEU-1": 0.6458,
+        "BLEU-2": 0.464,
+        "BLEU-3": 0.3241,
+        "BLEU-4": 0.2235,
+        "CIDEr": 0.5892,
+        "ROUGE-L": 0.4668,
+        "Avg_Len": 10.85,
+        "Vocab_Size": 246.0,
+        "Distinct-1": 0.0907,
+        "Distinct-2": 0.2197
+      },
+      "elapsed_sec": 164.6
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.2171,
+      "val_loss": 2.1895,
+      "val_metrics": {
+        "BLEU-1": 0.6583,
+        "BLEU-2": 0.4787,
+        "BLEU-3": 0.3344,
+        "BLEU-4": 0.2288,
+        "CIDEr": 0.6257,
+        "ROUGE-L": 0.4821,
+        "Avg_Len": 10.7,
+        "Vocab_Size": 257.0,
+        "Distinct-1": 0.0961,
+        "Distinct-2": 0.2305
+      },
+      "elapsed_sec": 319.2
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.16,
+      "val_loss": 2.1819,
+      "val_metrics": {
+        "BLEU-1": 0.6609,
+        "BLEU-2": 0.4851,
+        "BLEU-3": 0.343,
+        "BLEU-4": 0.2388,
+        "CIDEr": 0.6422,
+        "ROUGE-L": 0.4851,
+        "Avg_Len": 10.84,
+        "Vocab_Size": 258.0,
+        "Distinct-1": 0.0952,
+        "Distinct-2": 0.2321
+      },
+      "elapsed_sec": 480.6
+    }
+  ]
+}

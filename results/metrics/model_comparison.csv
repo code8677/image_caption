@@ -1,0 +1,7 @@
+label,model_name,precision,num_beams,repetition_penalty,batch_size,num_samples,BLEU-1,BLEU-2,BLEU-3,BLEU-4,CIDEr,ROUGE-L,Avg_Len,Vocab_Size,Distinct-1,Distinct-2,CLIPScore,CLIP_Cosine,total_time_sec,latency_ms_per_img,throughput_img_per_sec,peak_vram_mb
+ViT-GPT2 (Zero-Shot),nlpconnect/vit-gpt2-image-captioning,fp16,3,1.2,16,1000,0.6271,0.4296,0.2767,0.172,0.4202,0.4394,9.6,474.0,0.0494,0.1578,0.7029,0.2811,23.53,23.53,42.49,1524.5
+ViT-GPT2 (Fine-Tuned),checkpoints/vit-gpt2-flickr8k,fp16,3,1.2,16,1000,0.6814,0.5076,0.367,0.2604,0.6359,0.4933,10.88,518.0,0.0476,0.1383,0.7463,0.2985,23.66,23.66,42.26,1533.2
+"ViT-GPT2 (LoRA, 1.48%)",checkpoints/vit-gpt2-flickr8k-lora,fp16,3,1.2,16,1000,0.6761,0.4998,0.3574,0.2504,0.5993,0.4891,10.73,454.0,0.0423,0.1236,0.7375,0.295,28.75,28.75,34.78,1532.2
+"ViT-GPT2 (QLoRA 4-bit, 1.48%)",checkpoints/vit-gpt2-flickr8k-qlora,fp16,3,1.2,16,1000,0.6548,0.4789,0.3387,0.2367,0.5986,0.4843,11.33,490.0,0.0432,0.1232,0.735,0.294,26.99,26.99,37.04,1538.1
+BLIP-Base (Zero-Shot),Salesforce/blip-image-captioning-base,fp16,3,1.2,16,1000,0.6098,0.4625,0.3384,0.2445,0.4553,0.456,6.24,475.0,0.0761,0.2234,0.6928,0.2771,33.53,33.53,29.82,2194.0
+"BLIP-Large (Zero-Shot, 384px)",Salesforce/blip-image-captioning-large,fp16,3,1.1,16,1000,0.6389,0.4612,0.3184,0.214,0.7163,0.4781,12.27,688.0,0.0561,0.1744,0.7188,0.2875,52.25,52.25,19.14,2594.6

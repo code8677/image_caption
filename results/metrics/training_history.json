@@ -1,0 +1,87 @@
+{
+  "base_model": "nlpconnect/vit-gpt2-image-captioning",
+  "output_dir": "checkpoints\\vit-gpt2-flickr8k",
+  "epochs": 3,
+  "batch_size": 24,
+  "grad_accum_steps": 2,
+  "learning_rate": 2e-05,
+  "captions_per_image": 3,
+  "train_pairs": 18000,
+  "best_epoch": 2,
+  "best_val_cider": 0.6623,
+  "total_elapsed_sec": 1426.6,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_loss": 4.5869,
+      "val_metrics": {
+        "BLEU-1": 0.617,
+        "BLEU-2": 0.4135,
+        "BLEU-3": 0.264,
+        "BLEU-4": 0.1631,
+        "CIDEr": 0.4435,
+        "ROUGE-L": 0.4254,
+        "Avg_Len": 9.66,
+        "Vocab_Size": 273.0,
+        "Distinct-1": 0.113,
+        "Distinct-2": 0.3025
+      },
+      "elapsed_sec": 0.0
+    },
+    {
+      "epoch": 1,
+      "train_loss": 2.5752,
+      "val_loss": 2.1545,
+      "val_metrics": {
+        "BLEU-1": 0.656,
+        "BLEU-2": 0.4779,
+        "BLEU-3": 0.3369,
+        "BLEU-4": 0.2338,
+        "CIDEr": 0.6298,
+        "ROUGE-L": 0.4806,
+        "Avg_Len": 10.84,
+        "Vocab_Size": 271.0,
+        "Distinct-1": 0.1,
+        "Distinct-2": 0.2375
+      },
+      "elapsed_sec": 528.0
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.027,
+      "val_loss": 2.1306,
+      "val_metrics": {
+        "BLEU-1": 0.6578,
+        "BLEU-2": 0.4872,
+        "BLEU-3": 0.348,
+        "BLEU-4": 0.2397,
+        "CIDEr": 0.6623,
+        "ROUGE-L": 0.4859,
+        "Avg_Len": 11.01,
+        "Vocab_Size": 298.0,
+        "Distinct-1": 0.1082,
+        "Distinct-2": 0.2605
+      },
+      "elapsed_sec": 971.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.9184,
+      "val_loss": 2.1369,
+      "val_metrics": {
+        "BLEU-1": 0.6502,
+        "BLEU-2": 0.476,
+        "BLEU-3": 0.3365,
+        "BLEU-4": 0.2323,
+        "CIDEr": 0.6486,
+        "ROUGE-L": 0.4748,
+        "Avg_Len": 11.16,
+        "Vocab_Size": 315.0,
+        "Distinct-1": 0.1129,
+        "Distinct-2": 0.2717
+      },
+      "elapsed_sec": 1426.6
+    }
+  ]
+}
